@@ -1,75 +1,69 @@
+health = 100
+inventory = []
+password = "меч"
 
-
-def show_menu():
-    print("\n1 - Идти вперёд")
-    print("2 - Отдохнуть")
-    print("3 - Освоить местность")
-    print("4 - Инвентарь")
-    print("выход - Завершить игру")
-
-def show_status(health, turns, money, inventory):
-    print("\nЗдоровье:", health, "| Монеты:", money, "| Ход:", turns)
+def show_status():
+    print("\nЗдоровье:", health)
     print("Инвентарь:", inventory)
 
-def apply_damage(health, damage):
-    print("Ты получаешь урон", damage, "!")
-    return health - damage
+def game():
+    global health
 
-def heal(health, amount):
-    print("Ты восстанавливаешь", amount, "здоровья.")
-    return health + amount
+    print("Ты проснулся возле таинственного замка.")
+    print("Твоя цель — найти сокровище!")
 
-def add_money(money, amount):
-    return money + amount
+    while health > 0:
+        print("\nЧто будешь делать?")
+        print("1 - Войти в замок")
+        print("2 - Осмотреть лес")
+        print("3 - Посмотреть инвентарь")
+        print("4 - Выйти из игры")
 
-def process_turn(choice, health, money, inventory):
-    if choice == "1":
-        money = add_money(money, 30)
-        print("Ты нашёл монеты!")
-    elif choice == "2":
-        health = heal(health, 20)
-    elif choice == "3":
-        print("Ты нашла кафе.")
-        action = input("Хочешь зайти? ").lower().strip()
-        if action == "зайти":
-            money = money - 1
-            health = heal(health, 40)
-        elif action == "пройти мимо":
-            print("Ты ничего не нашла.")
+        choice = input("Твой выбор: ")
+
+        if choice == "1":
+            print("\nПеред тобой стоит стражник.")
+            answer = input("Назови пароль: ")
+
+            if answer == password:
+                print("Пароль верный! Ты прошёл.")
+                inventory.append("Золотой ключ")
+            else:
+                print("Неверный пароль!")
+                health -= 20
+
+        elif choice == "2":
+            print("\nТы нашёл аптечку!")
+            if "Аптечка" not in inventory:
+                inventory.append("Аптечка")
+                print("Аптечка добавлена в инвентарь.")
+            else:
+                print("Здесь больше ничего нет.")
+
+        elif choice == "3":
+            show_status()
+
+            if "Аптечка" in inventory:
+                use = input("Использовать аптечку? да/нет: ")
+                if use == "да":
+                    health = min(100, health + 30)
+                    inventory.remove("Аптечка")
+                    print("Здоровье восстановлено!")
+
+        elif choice == "4":
+            print("Ты завершил игру.")
+            break
+
         else:
-            print("Я тебя не понял.")
-    elif choice == "4":
-        print("\nВ твоём рюкзаке:")
-        for item in inventory:
-            print("-", item)
-    return health, money
+            print("Неверный выбор!")
 
-# ---------- ОСНОВНАЯ ПРОГРАММА ----------
+        if "Золотой ключ" in inventory:
+            print("\nТы открыл сокровищницу!")
+            print("ПОБЕДА! Ты нашёл сокровище!")
+            break
 
-health = 100
-turns = 0
-money = 0
-inventory = ["хлеб"]
+        if health <= 0:
+            print("Здоровье закончилось. Игра окончена.")
+            break
 
-print("Ты зашла в город.")
-
-while True:
-    show_status(health, turns, money, inventory)
-    show_menu()
-
-    choice = input("Твой выбор: ").lower().strip()
-
-    if choice == "выход":
-        print("Ты решила покинуть город.")
-        break
-
-    health, money = process_turn(choice, health, money, inventory)
-
-    if health > 100:
-        health = 100
-    if money < 0:
-        money = 0
-
-    turns = turns + 1
-
-print("Игра завершена. Ходов:", turns)
+game()
