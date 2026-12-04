@@ -1,69 +1,96 @@
-health = 100
-inventory = []
-password = "меч"
-
-def show_status():
-    print("\nЗдоровье:", health)
-    print("Инвентарь:", inventory)
+inventory = ["Телефон", "Шпаргалка"]
+points = 0
+luck = 2
 
 def game():
-    global health
+    global points, luck
 
-    print("Ты проснулся возле таинственного замка.")
-    print("Твоя цель - найти сокровище!")
+    print("Ты пришёл на экзамен.")
+    print("Ты почти ничего не учил и надеешься на удачу.")
+    print("Твоя цель - сдать экзамен!")
 
-    while health > 0:
-        print("\nЧто будешь делать?")
-        print("1 - Войти в замок")
-        print("2 - Осмотреть лес")
-        print("3 - Посмотреть инвентарь")
-        print("4 - Выйти из игры")
+    print("\nЭТАП 1. Начало экзамена")
+    print("1 - Достать телефон")
+    print("2 - Сразу начать писать")
 
-        choice = input("Твой выбор: ")
+    choice = input("Твой выбор: ")
 
-        if choice == "1":
-            print("\nПеред тобой стоит стражник.")
-            answer = input("Назови пароль: ")
+    if choice == "1":
+        print("Учительница заметила движение!")
+        answer = input("Убрать телефон? да/нет: ")
 
-            if answer == password:
-                print("Пароль верный! Ты прошёл.")
-                inventory.append("Золотой ключ")
-            else:
-                print("Неверный пароль!")
-                health -= 20
-
-        elif choice == "2":
-            print("\nТы нашёл аптечку!")
-            if "Аптечка" not in inventory:
-                inventory.append("Аптечка")
-                print("Аптечка добавлена в инвентарь.")
-            else:
-                print("Здесь больше ничего нет.")
-
-        elif choice == "3":
-            show_status()
-
-            if "Аптечка" in inventory:
-                use = input("Использовать аптечку? да/нет: ")
-                if use == "да":
-                    health = min(100, health + 30)
-                    inventory.remove("Аптечка")
-                    print("Здоровье восстановлено!")
-
-        elif choice == "4":
-            print("Ты завершил игру.")
-            break
-
+        if answer == "да":
+            print("Ты успел его спрятать.")
+            points += 1
+            luck += 1
         else:
-            print("Неверный выбор!")
+            print("Учительница забрала телефон.")
+            luck -= 1
+    else:
+        print("Ты начал выполнять задания.")
+        points += 1
 
-        if "Золотой ключ" in inventory:
-            print("\nТы открыл сокровищницу!")
-            print("ПОБЕДА! Ты нашёл сокровище!")
-            break
+    print("\nЭТАП 2. Сложное задание")
+    print("1 - Посмотреть шпаргалку")
+    print("2 - Попробовать решить самому")
 
-        if health <= 0:
-            print("Здоровье закончилось. Игра окончена.")
-            break
+    choice = input("Твой выбор: ")
+
+    if choice == "1":
+        print("Ты нашёл нужную информацию.")
+        points += 2
+    else:
+        print("Ты написал ответ, но не уверен в нём.")
+        points += 1
+        luck += 1
+
+    print("\nЭТАП 3. Учительница подошла к твоей парте.")
+    print("1 - Сделать вид, что всё нормально")
+    print("2 - Убрать лишние вещи")
+
+    choice = input("Твой выбор: ")
+
+    if choice == "1":
+        print("Учительница посмотрела на работу и пошла дальше.")
+        points += 1
+    else:
+        print("Учительница заметила шпаргалку!")
+        luck -= 2
+
+    print("\nЭТАП 4. Сосед предлагает помощь.")
+    print("1 - Принять помощь")
+    print("2 - Отказаться")
+
+    choice = input("Твой выбор: ")
+
+    if choice == "1":
+        print("Сосед подсказал тебе ответ.")
+        points += 2
+        luck += 1
+    else:
+        print("Ты решил положиться на собственные знания.")
+        points += 1
+
+    print("\nЭТАП 5. Последнее задание")
+    print("1 - Попробовать ответить")
+    print("2 - Оставить пустым")
+
+    choice = input("Твой выбор: ")
+
+    if choice == "1":
+        print("Ты успел написать ответ.")
+        points += 2
+    else:
+        print("Ты оставил задание пустым.")
+
+    print("\nРЕЗУЛЬТАТ")
+    print("Баллы:", points)
+    print("Удача:", luck)
+
+    if points >= 6 or (points >= 4 and luck >= 4):
+        print("ПОЗДРАВЛЯЮ! ТЫ СДАЛ ЭКЗАМЕН!")
+    else:
+        print("ТЫ НЕ СДАЛ ЭКЗАМЕН.")
+        print("Тебя ждёт пересдача...")
 
 game()
